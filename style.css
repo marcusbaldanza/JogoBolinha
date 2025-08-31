@@ -1,0 +1,109 @@
+/* --- ESTILOS GERAIS E DE FUNDO --- */
+@keyframes move-twinkle-stars {
+    from { background-position: 0 0; }
+    to { background-position: -10000px 5000px; }
+}
+
+body {
+    background-color: #000;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: move-twinkle-stars 200s linear infinite;
+}
+
+/* --- TELAS MODAIS --- */
+#modal-backdrop {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal {
+    background: linear-gradient(145deg, #1e2a4a, #12182d);
+    padding: 25px 30px;
+    border-radius: 15px;
+    border: 2px solid #0f3460;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8), 0 0 15px rgba(76, 201, 240, 0.3) inset;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+.modal h2 { color: #ffd700; margin-top: 0; text-shadow: 0 0 10px #ffd700; }
+.modal input {
+    width: 80%; padding: 12px; border-radius: 5px; border: 2px solid #0f3460;
+    background-color: #1a1a2e; color: #e0e0e0; font-size: 1.2em;
+    margin-bottom: 20px; transition: all 0.3s;
+}
+.modal input:focus { outline: none; border-color: #e94560; box-shadow: 0 0 10px #e94560; }
+.modal button {
+    padding: 12px 25px; font-size: 1.1em; cursor: pointer; color: white;
+    border: none; border-radius: 8px;
+    background: linear-gradient(145deg, #32cd32, #228b22);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: all 0.2s;
+    margin: 5px;
+}
+.modal button:hover { transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0,0,0,0.4); filter: brightness(1.1); }
+
+#results-content p { margin: 8px 0; font-size: 1.1em; }
+.results-summary { margin-top: 15px; }
+#results-pegs, #results-buckets { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 5px; }
+.peg-summary-item, .bucket-summary-item { display: flex; align-items: center; background-color: #0f3460; padding: 5px 10px; border-radius: 5px; }
+.peg-summary-visual { width: 15px; height: 15px; border-radius: 50%; margin-right: 5px; }
+#victory-emblem { font-size: 1.8em; color: gold; margin-top: 15px; animation: glow 1.5s ease-in-out infinite alternate; }
+@keyframes glow { from { text-shadow: 0 0 10px #ffd700, 0 0 20px #ffae42; } to { text-shadow: 0 0 20px #ffd700, 0 0 30px #ffae42; } }
+
+#results-buttons button { background: linear-gradient(145deg, #007bff, #0056b3); }
+#results-buttons button:hover { background: linear-gradient(145deg, #0088ff, #0069d9); }
+
+#ranking-list { max-height: 400px; overflow-y: auto; text-align: left; background-color: rgba(15, 52, 96, 0.5); padding: 10px; border-radius: 5px; }
+.ranking-item { display: flex; flex-direction: column; padding: 8px; border-bottom: 1px solid #16213e; }
+.ranking-item:last-child { border-bottom: none; }
+.ranking-header { display: flex; justify-content: space-between; font-size: 1.1em; }
+.ranking-header .rank { font-weight: bold; color: #ffd700; min-width: 30px;}
+.ranking-header .name { flex-grow: 1; }
+.ranking-header .score { font-weight: bold; }
+.ranking-details { font-size: 0.9em; color: #b0c4de; margin-top: 5px; display: flex; justify-content: space-around; }
+.ranking-details > div { display: flex; flex-wrap: wrap; gap: 5px; }
+
+
+/* --- ESTILOS DO JOGO --- */
+#game-wrapper { text-align: center; }
+#game-container { background-color: #16213e; padding: 20px; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); display: inline-block; border: 2px solid rgba(76, 201, 240, 0.5); }
+#ui-panel { display: flex; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; background: rgba(15, 52, 96, 0.7); padding: 10px; border-radius: 10px; }
+.score-display { font-size: 1.1em; margin: 3px 10px; }
+.score-display span:last-child { font-weight: bold; color: #e94560; }
+.score-display strong { font-weight: bold; color: #ffd700; }
+#status-message { min-height: 25px; font-size: 1.1em; color: #ffd700; font-weight: bold; margin-bottom: 5px; }
+#continuous-drop-zone { width: 100%; height: 25px; background: linear-gradient(to top, rgba(233, 69, 96, 0.5), rgba(233, 69, 96, 0.8)); cursor: pointer; border-radius: 5px; transition: background-color 0.3s; border-bottom: 2px solid rgba(233, 69, 96, 1); }
+#continuous-drop-zone.disabled { pointer-events: none; background: #555; }
+#game-board { position: relative; width: 600px; height: 600px; border: 2px solid #0f3460; background: radial-gradient(circle, #2a4a75 0%, #1a1a2e 80%); overflow: hidden; }
+#physics-canvas-container, #visual-effects-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#visual-effects-layer { pointer-events: none; }
+#visual-effects-layer.upgrade-mode { pointer-events: auto; cursor: pointer; }
+canvas { display: block; background: transparent; }
+.peg-visual { position: absolute; border-radius: 50%; transition: transform 0.2s, background-color 0.2s; box-shadow: 0 0 2px rgba(255,255,255,0.5); }
+.peg-visual.upgrade-mode:hover { transform: scale(3); filter: brightness(1.5); }
+.light-ring-effect { position: absolute; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px white, 0 0 15px white inset; opacity: 1; animation: light-ring 0.3s ease-out forwards; pointer-events: none; }
+@keyframes light-ring { from { transform: scale(0.5); opacity: 1; } to { transform: scale(2.5); opacity: 0; } }
+#bucket-multipliers-container { display: flex; width: 100%; margin-top: 5px; }
+.bucket-multiplier { flex: 1; font-size: 1.6em; font-weight: bold; color: white; text-shadow: 0 0 5px black; text-align: center; padding: 5px 0; background-color: #0f3460; box-shadow: 0 0 5px #4cc9f0, 0 0 10px #4cc9f0 inset; border: 2px solid #4cc9f0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.bucket-multiplier.upgrade-mode:hover { background-color: #ffd700; color: #1a1a2e; transform: scale(1.1); box-shadow: 0 0 15px #ffd700, 0 0 20px #ffd700 inset; }
+.bucket-divider-visual { position: absolute; bottom: 0; width: 4px; height: 80px; background-color: #4cc9f0; box-shadow: 0 0 5px #4cc9f0; }
+.hidden { display: none !important; }
+#shop-toolbar { background: linear-gradient(145deg, #12182d, #1e2a4a); margin-bottom: 10px; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border: 2px solid #0f3460; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+#shop-toolbar.center-content { justify-content: center; }
+#shop-info { display: flex; gap: 20px; color: #e0e0e0; font-size: 1.1em; }
+#shop-info strong { color: #ffd700; }
+#reset-button { background: linear-gradient(145deg, #e94560, #b82c40); }
+#finish-upgrade-button { background: linear-gradient(145deg, #28a745, #1e7e34); }
